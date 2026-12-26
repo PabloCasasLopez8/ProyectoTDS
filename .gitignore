@@ -1,0 +1,17 @@
+# Compilados y Maven
+target/
+*.class
+*.jar
+*.war
+
+# Eclipse / IDEs
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+
+# Base de datos SQLite local generada en pruebas
+*.db
+*.sqlite
+*.sqlite3
