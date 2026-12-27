@@ -27,14 +27,20 @@ public class GastoCompartido extends Gasto {
 	@Override
 	public boolean equals(Object o) {
 		if (this == o) return true;
-		if (!(o instanceof GastoCompartido other)) return false;
-		return super.equals(other) && Objects.equals(pagador, other.pagador);
+		if (!super.equals(o)) return false;
+		
+		GastoCompartido other = (GastoCompartido) o;
+		if (getId() != null || other.getId() != null) {
+			return true;
+		}
+		
+		return Objects.equals(pagador, other.pagador);
 	}
 
 	@Override
 	public int hashCode() {
 		return (getId() != null)
-				? Objects.hash(getId())
+				? super.hashCode()
 				: Objects.hash(super.hashCode(), pagador);
 	}
 

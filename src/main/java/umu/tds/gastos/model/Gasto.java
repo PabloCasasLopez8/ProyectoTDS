@@ -13,7 +13,14 @@ public class Gasto {
 	private LocalDateTime fecha;
 	private String descripcion;
 	
+	public Gasto(double cantidad, Categoria categoria, LocalDateTime fecha, String descripcion) {
+		this(null, cantidad, categoria, fecha, descripcion);
+	}
+	
 	public Gasto(Integer id, double cantidad, Categoria categoria, LocalDateTime fecha, String descripcion) {
+		if (id != null && id <= 0) {
+			throw new IllegalArgumentException("El identificador debe ser positivo.");
+		}
 		this.id = id;
 		setCantidad(cantidad);
 		setCategoria(categoria);
@@ -42,28 +49,28 @@ public class Gasto {
 	}
 	
 	public void setId(Integer id) {
-		if (id <= 0) {
+		if (id == null || id <= 0) {
             throw new IllegalArgumentException("El identificador debe ser positivo.");
         }
 		this.id = id;
 	}
 	
-	public void setCantidad(double cantidad) {
+	public final void setCantidad(double cantidad) {
 		if (cantidad <= 0) {
             throw new IllegalArgumentException("La cantidad del gasto debe ser mayor que 0.");
         }
 		this.cantidad = cantidad;
 	}
 	
-	public void setFecha(LocalDateTime fecha) {
+	public final void setFecha(LocalDateTime fecha) {
 		this.fecha = Objects.requireNonNull(fecha, "La fecha del gasto es obligatoria.");
 	}
 	
-	public void setDescripcion(String descripcion) {
+	public final void setDescripcion(String descripcion) {
 		this.descripcion = (descripcion == null) ? "" : descripcion.trim();
 	}
 	
-	public void setCategoria(Categoria categoria) {
+	public final void setCategoria(Categoria categoria) {
 		this.categoria = Objects.requireNonNull(categoria, "La categoría del gasto es obligatoria.");
 	}
 	
@@ -88,28 +95,32 @@ public class Gasto {
 	}
 	
 	
-	 @Override
-	    public boolean equals(Object o) {
-	        if (this == o) return true;
-	        if (!(o instanceof Gasto other)) return false;
-	        if (this.id != null && other.id != null) {
-	            return Objects.equals(this.id, other.id);
-	        }
-	        
-	        return Double.compare(other.cantidad, cantidad) == 0
-	                && Objects.equals(fecha, other.fecha)
-	                && Objects.equals(descripcion, other.descripcion)
-	                && Objects.equals(categoria, other.categoria);
-	    }
+	@Override
+	public boolean equals(Object o) {
+		if (this == o) return true;
+		if (o == null || getClass() != o.getClass()) return false;
+		Gasto other = (Gasto) o;
+		
+		if (this.id != null || other.id != null) {
+			return Objects.equals(this.id, other.id);
+		}
+		
+		return Double.compare(other.cantidad, cantidad) == 0
+				&& Objects.equals(fecha, other.fecha)
+				&& Objects.equals(descripcion, other.descripcion)
+				&& Objects.equals(categoria, other.categoria);
+	}
+
+	@Override
+	public int hashCode() {
+		return (id != null)
+				? Objects.hash(getClass(), id)
+				: Objects.hash(getClass(), cantidad, fecha, descripcion, categoria);
+	}
 	 
-	 @Override
-	    public int hashCode() {
-	        return (id != null) ? Objects.hash(id) : Objects.hash(cantidad, fecha, descripcion, categoria);
-	    }
-	 
-	 @Override
-	    public String toString() {
-	        return String.format("%s | %s | %.2f € | %s",
-	                fecha.toLocalDate(), categoria.getNombre(), cantidad, descripcion);
-	    }
+	@Override
+	public String toString() {
+	    return String.format("%s | %s | %.2f € | %s",
+	    		fecha.toLocalDate(), categoria.getNombre(), cantidad, descripcion);
+	}
 }
