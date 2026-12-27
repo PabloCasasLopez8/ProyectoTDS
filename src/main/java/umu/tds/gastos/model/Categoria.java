@@ -16,7 +16,10 @@ public class Categoria {
     }
 	
 	public Categoria(Integer id, String nombre, boolean porDefecto) {
-        if (nombre == null || nombre.isBlank()) {
+		if (id != null && id <= 0) {
+			throw new IllegalArgumentException("El identificador debe ser positivo.");
+		}
+		if (nombre == null || nombre.isBlank()) {
             throw new IllegalArgumentException("La categoría debe tener nombre y no ser vacío");
         }
         this.id = id;
@@ -37,7 +40,7 @@ public class Categoria {
 	}
 	
 	public void setId(Integer id) {
-		if (id <= 0) {
+		if (id == null || id <= 0) {
             throw new IllegalArgumentException("El identificador debe ser positivo.");
         }
 		this.id = id;
