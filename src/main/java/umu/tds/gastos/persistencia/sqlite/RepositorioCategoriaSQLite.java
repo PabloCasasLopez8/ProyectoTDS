@@ -53,14 +53,12 @@ public class RepositorioCategoriaSQLite implements RepositorioCategoria {
 				);
 				""";
 		
-		try {
-			Connection conexion = baseDatos.abrirConexion();
-			Statement stmt = conexion.createStatement();
-			stmt.executeUpdate(sql);
-			conexion.close();
-		} catch (SQLException e) {
-			throw new RuntimeException("Error creando la tabla de categorías", e);
-		}
+		try (Connection conexion = baseDatos.abrirConexion();
+			 Statement stmt = conexion.createStatement()) {
+				stmt.execute(sql);
+			} catch (SQLException e) {
+				throw new RuntimeException("Error creando la tabla de categorías", e);
+			}
 		
 	}
 	@Override
