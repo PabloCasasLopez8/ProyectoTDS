@@ -20,7 +20,6 @@ import umu.tds.gastos.model.CuentaPorcentual;
 import umu.tds.gastos.model.GastoCompartido;
 import umu.tds.gastos.model.Participacion;
 import umu.tds.gastos.model.Persona;
-import umu.tds.gastos.persistencia.RepositorioCategoria;
 import umu.tds.gastos.persistencia.RepositorioCuentaCompartida;
 
 public class RepositorioCuentaCompartidaSQLite implements RepositorioCuentaCompartida {
@@ -29,16 +28,9 @@ public class RepositorioCuentaCompartidaSQLite implements RepositorioCuentaCompa
 	private static final String TIPO_PORCENTUAL = "PORCENTUAL";
 
 	private final BaseDatosSQLite baseDatos;
-	private final RepositorioCategoria repositorioCategoria;
 
 	public RepositorioCuentaCompartidaSQLite() {
-		this(new RepositorioCategoriaSQLite());
-	}
-
-	public RepositorioCuentaCompartidaSQLite(RepositorioCategoria repositorioCategoria) {
 		this.baseDatos = BaseDatosSQLite.getInstance();
-		this.repositorioCategoria = Objects.requireNonNull(repositorioCategoria,
-				"El repositorio de categorías no puede ser nulo.");
 		crearTablas();
 	}
 
@@ -481,10 +473,12 @@ public class RepositorioCuentaCompartidaSQLite implements RepositorioCuentaCompa
 
 	private void cargarGastos(Connection conexion, CuentaCompartida cuenta) throws SQLException {
 		String sql = """
-				SELECT g.id, g.categoria_id, g.cantidad, g.fecha, g.descripcion,
+				SELECT g.id, g.cantidad, g.fecha, g.descripcion,
+				       c.id AS cat_id, c.nombre AS cat_nombre, c.por_defecto AS cat_por_defecto,
 				       p.id AS pagador_id, p.nombre AS pagador_nombre
 				FROM gastos_compartidos g
-				JOIN personas p ON g.pagador_id = p.id
+				INNER JOIN categorias c ON g.categoria_id = c.id
+				INNER JOIN personas p ON g.pagador_id = p.id
 				WHERE g.cuenta_id = ?
 				ORDER BY g.fecha ASC, g.id ASC
 				""";
@@ -493,10 +487,11 @@ public class RepositorioCuentaCompartidaSQLite implements RepositorioCuentaCompa
 			pstmt.setInt(1, cuenta.getId());
 			try (ResultSet rs = pstmt.executeQuery()) {
 				while (rs.next()) {
-					int categoriaId = rs.getInt("categoria_id");
-					Categoria categoria = repositorioCategoria.buscarPorId(categoriaId)
-							.orElseThrow(() -> new IllegalStateException(
-									"Categoría no encontrada en base de datos: " + categoriaId));
+					Categoria categoria = new Categoria(
+							rs.getInt("cat_id"),
+							rs.getString("cat_nombre"),
+							rs.getInt("cat_por_defecto") == 1
+					);
 					Persona pagador = new Persona(rs.getInt("pagador_id"), rs.getString("pagador_nombre"));
 					GastoCompartido gasto = new GastoCompartido(
 							rs.getInt("id"),
