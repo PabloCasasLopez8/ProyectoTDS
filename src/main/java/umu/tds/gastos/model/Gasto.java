@@ -77,6 +77,10 @@ public class Gasto {
 	public Month getMes() {
 	    return fecha.getMonth();
 	}
+	
+	public LocalDate getFechaLocal() {
+		return fecha.toLocalDate();
+	}
 
 	public boolean estaEntre(LocalDate inicio, LocalDate fin) {
 		if (inicio != null && fin != null && inicio.isAfter(fin)) { 

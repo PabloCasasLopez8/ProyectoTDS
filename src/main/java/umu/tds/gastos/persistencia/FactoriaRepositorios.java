@@ -4,4 +4,5 @@ public interface FactoriaRepositorios {
 	
 	RepositorioCategoria crearRepositorioCategoria();
 	RepositorioGasto crearRepositorioGasto();
+
 }
