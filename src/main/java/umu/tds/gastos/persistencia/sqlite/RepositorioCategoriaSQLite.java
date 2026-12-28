@@ -20,28 +20,6 @@ public class RepositorioCategoriaSQLite implements RepositorioCategoria {
 	public RepositorioCategoriaSQLite() {
 		this.baseDatos = BaseDatosSQLite.getInstance();
 		crearTabla();
-		inicializarCategoriasPorDefecto();
-	}
-	
-	private void inicializarCategoriasPorDefecto() {
-		String sql = "INSERT OR IGNORE INTO categorias (nombre, por_defecto) VALUES (?, 1)";
-		try (Connection conexion = baseDatos.abrirConexion()) {
-			conexion.setAutoCommit(false);
-			try (PreparedStatement pstmt = conexion.prepareStatement(sql)) {
-				for (String nombre : Categoria.CATEGORIAS_POR_DEFECTO) {
-					pstmt.setString(1, nombre);
-					pstmt.executeUpdate();
-				}
-				conexion.commit();
-			} catch (SQLException e) {
-				conexion.rollback();
-				throw e;
-			} finally {
-				conexion.setAutoCommit(true);
-			}
-		} catch (SQLException e) {
-			throw new RuntimeException("Error inicializando las categorías por defecto.", e);
-		}
 	}
 
 	private void crearTabla() {
