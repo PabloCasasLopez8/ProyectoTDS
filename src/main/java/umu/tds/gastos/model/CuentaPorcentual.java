@@ -30,6 +30,6 @@ public class CuentaPorcentual extends CuentaCompartida {
 
 	@Override
 	protected double calcularParte(GastoCompartido gasto, Participacion participacion) {
-		return gasto.getCantidad() * (participacion.getPorcentaje() / TOTAL_PORCENTAJE);
+		return participacion.calcularCuota(gasto.getCantidad());
 	}
 }

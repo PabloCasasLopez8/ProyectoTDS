@@ -24,6 +24,10 @@ public class GastoCompartido extends Gasto {
 		this.pagador = Objects.requireNonNull(pagador, "El pagador es obligatorio.");
 	}
 
+	public boolean esPagadoPor(Persona persona) {
+		return this.pagador.equals(persona);
+	}
+
 	@Override
 	public boolean equals(Object o) {
 		if (this == o) return true;

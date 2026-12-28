@@ -29,6 +29,14 @@ public class Participacion {
 		return saldo;
 	}
 
+	public boolean correspondeA(Persona persona) {
+		return this.persona.equals(persona);
+	}
+
+	public double calcularCuota(double importe) {
+		return importe * (porcentaje / 100.0);
+	}
+
 	void sumarSaldo(double cantidad) {
 		this.saldo += cantidad;
 	}
