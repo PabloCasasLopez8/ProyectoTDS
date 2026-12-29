@@ -5,5 +5,7 @@ public interface FactoriaRepositorios {
 	RepositorioCategoria crearRepositorioCategoria();
 	RepositorioGasto crearRepositorioGasto();
 	RepositorioCuentaCompartida crearRepositorioCuentaCompartida();
-
+	RepositorioAlerta crearRepositorioAlerta();
+	RepositorioNotificacion crearRepositorioNotificacion();
+	
 }
