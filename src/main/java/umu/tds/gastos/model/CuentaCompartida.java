@@ -84,13 +84,13 @@ public abstract class CuentaCompartida {
 	public boolean contienePersona(Persona persona) {
 		if (persona == null) return false;
 		return participaciones.stream()
-				.anyMatch(p -> p.getPersona().equals(persona));
+				.anyMatch(p -> p.correspondeA(persona));
 	}
 
 	public Optional<Participacion> getParticipacion(Persona persona) {
 		if (persona == null) return Optional.empty();
 		return participaciones.stream()
-				.filter(p -> p.getPersona().equals(persona))
+				.filter(p -> p.correspondeA(persona))
 				.findFirst();
 	}
 
@@ -114,6 +114,15 @@ public abstract class CuentaCompartida {
 		return Collections.unmodifiableList(gastos);
 	}
 
+	public Optional<GastoCompartido> buscarGastoPorId(int gastoId) {
+		if (gastoId <= 0) {
+			throw new IllegalArgumentException("El identificador debe ser positivo.");
+		}
+		return gastos.stream()
+				.filter(g -> Integer.valueOf(gastoId).equals(g.getId()))
+				.findFirst();
+	}
+
 	public double getTotalGastado() {
 		return gastos.stream()
 				.mapToDouble(Gasto::getCantidad)
@@ -126,9 +135,21 @@ public abstract class CuentaCompartida {
 			throw new IllegalArgumentException("La persona no pertenece a la cuenta.");
 		}
 		return gastos.stream()
-				.filter(g -> g.getPagador().equals(persona))
+				.filter(g -> g.esPagadoPor(persona))
 				.mapToDouble(Gasto::getCantidad)
 				.sum();
+	}
+
+	public GastoCompartido registrarGasto(double cantidad, Categoria categoria,
+			LocalDateTime fecha, String descripcion, Persona pagador) {
+		Objects.requireNonNull(pagador, "El pagador es obligatorio.");
+		if (!contienePersona(pagador)) {
+			throw new IllegalArgumentException("El pagador no pertenece a la cuenta.");
+		}
+		GastoCompartido gasto = new GastoCompartido(cantidad, categoria, fecha, descripcion, pagador);
+		gastos.add(gasto);
+		aplicarGasto(gasto);
+		return gasto;
 	}
 
 	public void registrarGasto(GastoCompartido gasto) {
@@ -181,7 +202,7 @@ public abstract class CuentaCompartida {
 	private void aplicarGasto(GastoCompartido gasto) {
 		for (Participacion p : participaciones) {
 			double parte = calcularParte(gasto, p);
-			if (p.getPersona().equals(gasto.getPagador())) {
+			if (p.correspondeA(gasto.getPagador())) {
 				p.sumarSaldo(gasto.getCantidad() - parte);
 			} else {
 				p.sumarSaldo(-parte);
