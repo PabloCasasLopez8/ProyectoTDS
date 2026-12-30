@@ -1,9 +1,11 @@
 package umu.tds.gastos.persistencia.sqlite;
 
 import umu.tds.gastos.persistencia.FactoriaRepositorios;
+import umu.tds.gastos.persistencia.RepositorioAlerta;
 import umu.tds.gastos.persistencia.RepositorioCategoria;
 import umu.tds.gastos.persistencia.RepositorioCuentaCompartida;
 import umu.tds.gastos.persistencia.RepositorioGasto;
+import umu.tds.gastos.persistencia.RepositorioNotificacion;
 
 public class FactoriaRepositoriosSQLite implements FactoriaRepositorios{
 	
@@ -31,5 +33,15 @@ public class FactoriaRepositoriosSQLite implements FactoriaRepositorios{
 	@Override
 	public RepositorioCuentaCompartida crearRepositorioCuentaCompartida() {
 		return new RepositorioCuentaCompartidaSQLite();
+	}
+
+	@Override
+	public RepositorioAlerta crearRepositorioAlerta() {
+		return new RepositorioAlertaSQLite();
+	}
+
+	@Override
+	public RepositorioNotificacion crearRepositorioNotificacion() {
+		return new RepositorioNotificacionSQLite();
 	}
 }
