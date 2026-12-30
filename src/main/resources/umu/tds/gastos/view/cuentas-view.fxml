@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="umu.tds.gastos.vista.controlador.CuentasCompartidasViewController">
+
+    <center>
+        <SplitPane dividerPositions="0.3">
+            <VBox minWidth="230" spacing="10">
+                <padding>
+                    <Insets bottom="12" left="12" right="12" top="12" />
+                </padding>
+                <Label style="-fx-font-size: 15px; -fx-font-weight: bold;" text="Cuentas compartidas" />
+                <ListView fx:id="lstCuentas" VBox.vgrow="ALWAYS" />
+                <HBox spacing="8">
+                    <Button fx:id="btnNuevaCuenta" maxWidth="1.7976931348623157E308" onAction="#onNuevaCuenta" prefWidth="0.0" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 8 10 8 10; -fx-cursor: hand;" text="+ Nueva cuenta" HBox.hgrow="ALWAYS" />
+                    <Button fx:id="btnEliminarCuenta" disable="true" maxWidth="1.7976931348623157E308" minWidth="-Infinity" onAction="#onEliminarCuenta" prefWidth="0.0" style="-fx-background-color: #fdf2f2; -fx-text-fill: #c0392b; -fx-border-color: #e6b0aa; -fx-border-radius: 6; -fx-background-radius: 6; -fx-font-weight: bold; -fx-padding: 7 10 7 10; -fx-cursor: hand;" text="Eliminar" HBox.hgrow="ALWAYS" />
+                </HBox>
+            </VBox>
+
+            <VBox spacing="12">
+                <padding>
+                    <Insets bottom="14" left="14" right="14" top="14" />
+                </padding>
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label fx:id="lblNombreCuenta" style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Selecciona una cuenta" />
+                    <Label fx:id="lblTipoCuenta" managed="false" style="-fx-background-color: #d6eaf8; -fx-text-fill: #1b4f72; -fx-padding: 3 8 3 8; -fx-background-radius: 4; -fx-font-size: 11px; -fx-font-weight: bold;" visible="false" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label fx:id="lblTotalCuenta" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                </HBox>
+
+                <Separator />
+
+                <Label style="-fx-font-size: 13px; -fx-font-weight: bold;" text="Participantes y saldos" />
+
+                <TableView fx:id="tblParticipaciones" VBox.vgrow="ALWAYS">
+                    <placeholder>
+                        <Label text="Selecciona una cuenta compartida o crea una nueva para ver sus saldos." />
+                    </placeholder>
+                    <columns>
+                        <TableColumn fx:id="colPersona" prefWidth="180" style="-fx-alignment: CENTER-LEFT;" text="Persona" />
+                        <TableColumn fx:id="colPorcentaje" prefWidth="110" style="-fx-alignment: CENTER;" text="Porcentaje" />
+                        <TableColumn fx:id="colPagado" prefWidth="120" style="-fx-alignment: CENTER-RIGHT;" text="Pagado" />
+                        <TableColumn fx:id="colSaldo" prefWidth="170" style="-fx-alignment: CENTER-RIGHT;" text="Saldo pendiente" />
+                    </columns>
+                </TableView>
+
+                <Label style="-fx-text-fill: #7f8c8d; -fx-font-size: 11px;" text="La lista de participantes no puede modificarse una vez creada la cuenta." />
+            </VBox>
+        </SplitPane>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" style="-fx-background-color: #f8f9fa; -fx-border-color: #dee2e6; -fx-border-width: 1 0 0 0;">
+            <padding>
+                <Insets bottom="6" left="12" right="12" top="6" />
+            </padding>
+            <Label fx:id="lblMensaje" style="-fx-text-fill: #2c3e50; -fx-font-size: 12px;" />
+        </HBox>
+    </bottom>
+</BorderPane>
